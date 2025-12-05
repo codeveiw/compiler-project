@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compiler Phases Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-body-tertiary fixed-top py-3" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand" href="#">Compiler</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false"
+                aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarSupportedContent">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="#">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#tokens">Tokens</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#parseTree">Parse Tree</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#semantic">Semantic</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#intermediate">Intermediate</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#optimization">Optimization</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#target">Target</a>
+                    </li>
+
+
+                </ul>
+
+            </div>
+        </div>
+    </nav>
+    <div class="container py-5">
+        <!-- Header -->
+
+        <!-- Main Content -->
+        <main class="main-content py-5">
+            <!-- Input Section -->
+            <section class="card input-section my-5">
+                <div class="card-header bg-primary">
+                    <h2 class="text-white">📝 Source Code</h2>
+                </div>
+                <div class="card-body">
+
+
+
+                    <div class="mb-3 ">
+                        <label for="sourceCode" class="form-label fs-3">Enter Code</label>
+                        <textarea class="form-control" id="sourceCode" rows="3"></textarea>
+                    </div>
+                    <button id="compileBtn" class="btn btn-primary" onclick="compile()">
+                        <span class="btn-icon">🚀</span>
+                        <span class="btn-text">Code Analysis </span>
+                    </button>
+                    <div id="statusMessage" class="status-message"></div>
+                </div>
+            </section>
+
+            <!-- Output Section -->
+
+
+
+<section class="card input-section my-5">
+
+
+    
+   <div class="card-header p-0 border-0   ">
+                    <h2 class="text-white bg-primary m-0 py-2 ps-2">📝Token Generate</h2>
+
+
+                    <div id="tokens" class="tab-content active  ">
+
+
+                       
+
+                    </div>
+                </div>
+                    
+</section>
+
+
+<section class="card input-section my-5">
+
+
+    
+   <div class="card-header p-0 border-0 ">
+                    <h2 class="text-white bg-primary m-0 py-3 ps-2">📝Parse Tree</h2>
+
+             <div id="parseTree" class="tab-content">
+    
+                   
+                </div>
+                    
+</section>
+
+
+
+<section class="card input-section my-5">
+
+
+    
+   <div class="card-header  p-0 border-0 ">
+                    <h2 class="text-white bg-primary m-0 py-3 ps-2">📝Symbol Table</h2>
+ <div id="semantic" class="tab-content">
+   
+    </div>
+
+                 
+                </div>
+                    
+</section>
+
+
+
+<section class="card input-section my-5">
+
+
+    
+   <div class="card-header p-0 border-0">
+                    <h2 class="text-white bg-primary m-0 py-3 ps-2">📝Intermediate Code</h2>
+  <div id="intermediate" class="tab-content">
+      
+    </div>
+
+
+                </div>
+                    
+</section>
+<section class="card input-section my-5">
+
+
+    
+   <div class="card-header p-0 border-0">
+                    <h2 class="text-white bg-primary m-0 py-3 ps-2 ">📝Optimized Code</h2>
+
+   <div id="optimization" class="tab-content">
+     
+    </div>
+                </div>
+                    
+</section>
+<section class="card input-section my-5">
+
+
+    
+   <div class="card-header p-0 border-0">
+                    <h2 class="text-white bg-primary m-0 py-3 ps-2">📝Assembly Code</h2>
+    <div id="target" class="tab-content">
+        
+    </div>
+  
+                </div>
+                    
+</section>
+
+   
+
+
+    </main>
+
+
+
+
+
+    <!-- Footer Info -->
+
+    </div>
+
+    
+    
+    <footer class="footer text-center m-0 pt-0 pt-4 pb-4 bg-dark text-light">
+      <p class="m-0 p-0 d-flex align-items-center justify-content-center ">Copy Right 2025 &copy; By Daniels All Rights Reserved By <a href="" class="text-decoration-none  ps-1 text-info">Eng Mohamed Gamal</a></p>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+        crossorigin="anonymous"></script>
+    <script src="app.js"></script>
+</body>
+
+</html>
